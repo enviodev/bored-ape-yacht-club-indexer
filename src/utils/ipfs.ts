@@ -1,4 +1,4 @@
-import type { EvmOnEventContext } from "envio";
+import { handlerContext } from "envio";
 import { NftMetadata } from "./types";
 import { NftCache } from "./cache";
 
@@ -7,7 +7,7 @@ const BASE_URI_UID = "QmeSjSinHpPnmXmspMjwiXyN6zS4E9zccariGR3jxcaWtq";
 async function fetchFromEndpoint(
   endpoint: string,
   tokenId: string,
-  context: EvmOnEventContext
+  context: handlerContext
 ): Promise<NftMetadata | null> {
   try {
     const response = await fetch(`${endpoint}/${BASE_URI_UID}/${tokenId}`);
@@ -26,7 +26,7 @@ async function fetchFromEndpoint(
 
 export async function tryFetchIpfsFile(
   tokenId: string,
-  context: EvmOnEventContext
+  context: handlerContext
 ): Promise<NftMetadata> {
   const cache = await NftCache.init();
   const _metadata = await cache.read(tokenId);

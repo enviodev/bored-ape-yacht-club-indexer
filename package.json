@@ -22,12 +22,12 @@
   },
   "dependencies": {
     "chai": "4.3.10",
-    "envio": "3.20.0",
+    "envio": "3.6.1",
     "ethers": "6.8.0",
     "sqlite3": "^5.1.7"
   },
   "type": "module",
   "engines": {
-    "node": ">=22.15.0"
+    "node": ">=22.0.0"
   }
 }
